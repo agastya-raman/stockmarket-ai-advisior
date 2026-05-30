@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stock Market AI Advisor</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="container">
+    <h1>📈 Stock Market AI Advisor</h1>
+    <p class="subtitle">Powered by Groq AI — Live NSE/BSE Analysis</p>
+
+    <div class="search-box">
+      <input type="text" id="tickerInput" placeholder="Enter ticker e.g. RELIANCE.NS" />
+      <button onclick="analyze()">Analyze</button>
+    </div>
+
+    <div id="loader" class="loader hidden">⏳ Fetching data and analyzing...</div>
+    <div id="error" class="error hidden"></div>
+    <div id="result" class="hidden">
+
+      <div class="stock-info">
+        <div class="info-card">
+          <span class="label">Stock</span>
+          <span class="value" id="stockName">—</span>
+        </div>
+        <div class="info-card">
+          <span class="label">Price</span>
+          <span class="value" id="stockPrice">—</span>
+        </div>
+        <div class="info-card">
+          <span class="label">1W Change</span>
+          <span class="value" id="stockChange">—</span>
+        </div>
+        <div class="info-card">
+          <span class="label">Sector</span>
+          <span class="value" id="stockSector">—</span>
+        </div>
+      </div>
+
+      <div id="recommendation" class="recommendation"></div>
+      <div class="chart-box">
+        <h3>📊 1 Month Price History</h3>
+        <canvas id="priceChart"></canvas>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
